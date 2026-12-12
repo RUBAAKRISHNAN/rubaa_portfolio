@@ -24,3 +24,5 @@ npm-debug.log*
 .vercel
 supabase/.temp
 supabase/.branches
+
+.vercel

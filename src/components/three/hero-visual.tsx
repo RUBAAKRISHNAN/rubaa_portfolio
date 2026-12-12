@@ -36,7 +36,7 @@ class SceneBoundary extends Component<{ children: ReactNode; onError: () => void
 function CssFallback({ dim }: { dim: boolean }) {
   return (
     <div className={cn("absolute inset-0 transition-opacity duration-1000", dim && "opacity-0")} aria-hidden="true">
-      <div className="absolute top-1/2 left-1/2 aspect-square w-[min(80vw,560px)] -translate-x-1/2 -translate-y-[58%] md:left-[72%] md:-translate-y-1/2">
+      <div className="absolute top-1/2 left-1/2 aspect-square w-[min(80vw,560px)] max-md:opacity-40 -translate-x-1/2 -translate-y-[58%] md:left-[72%] md:-translate-y-1/2">
         <div className="absolute inset-[22%] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--accent-2)_45%,transparent),transparent_70%)] blur-2xl" />
         <div className="animate-spin-slow absolute inset-[8%] rounded-full border border-[color-mix(in_oklab,var(--accent)_40%,transparent)] [transform:rotateX(70deg)]" />
         <div className="absolute inset-[2%] rounded-full border border-[color-mix(in_oklab,var(--accent-2)_30%,transparent)]" />
@@ -99,7 +99,7 @@ export function HeroVisual({
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
       <CssFallback dim={showScene && ready} />
       {showScene && (
-        <div className={cn("absolute inset-0 transition-opacity duration-[1600ms] ease-out", ready ? (isMobile ? "opacity-50" : "opacity-100") : "opacity-0")}>
+        <div className={cn("absolute inset-0 transition-opacity duration-[1600ms] ease-out", ready ? (isMobile ? "opacity-30" : "opacity-100") : "opacity-0")}>
           <SceneBoundary onError={() => setFailed(true)}>
             <HeroScene colors={colors} intensity={intensity} still={reduced} isMobile={isMobile} onReady={() => setReady(true)} />
           </SceneBoundary>

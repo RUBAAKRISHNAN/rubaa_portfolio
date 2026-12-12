@@ -67,7 +67,7 @@ export function Nav({ items, name }: { items: NavItem[]; name: string }) {
         aria-label="Primary"
         className={cn(
           "flex w-full max-w-5xl items-center justify-between gap-4 rounded-full px-3 py-2 transition-all duration-500 sm:px-4",
-          scrolled || !onHome ? "glass shadow-[0_10px_40px_-15px_rgb(0_0_0_/_0.8)]" : "border border-transparent",
+          scrolled || !onHome ? "glass bg-[rgb(14_10_8_/_0.88)] shadow-[0_10px_40px_-15px_rgb(0_0_0_/_0.8)]" : "border border-transparent",
         )}
       >
         <Link href={onHome ? "#home" : "/"} className="group flex items-center gap-2.5 rounded-full pr-2" aria-label={`${name} — home`}>

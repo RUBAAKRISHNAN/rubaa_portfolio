@@ -110,7 +110,7 @@ export function Hero({ profile, settings, hasResume }: { profile: Profile; setti
                 </span>
               ))}
             </span>
-            <span className="hero-title-wrap mt-5 flex items-center gap-4 text-[clamp(0.85rem,2.2vw,1.4rem)] font-medium tracking-[0.3em] text-fg sm:mt-7">
+            <span className="hero-title-wrap mt-5 flex items-center gap-4 text-[clamp(0.8rem,2.2vw,1.4rem)] font-medium tracking-[0.16em] whitespace-nowrap text-fg sm:mt-7 sm:tracking-[0.3em]">
               <span className="h-px w-10 bg-[linear-gradient(90deg,var(--accent-3),transparent)] sm:w-16" aria-hidden="true" />
               <span ref={titleRef} aria-hidden="true" className="font-mono">
                 {title}

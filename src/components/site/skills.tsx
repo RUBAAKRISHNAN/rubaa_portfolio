@@ -5,7 +5,7 @@ import type { Skill, SkillCategory } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const CATEGORIES: Array<{ key: SkillCategory; label: string; blurb: string; icon: LucideIcon; span: string }> = [
-  { key: "frontend", label: "Frontend", blurb: "Interfaces people enjoy using", icon: Layers, span: "md:col-span-2" },
+  { key: "frontend", label: "Frontend", blurb: "Interfaces people enjoy using", icon: Layers, span: "sm:col-span-2" },
   { key: "backend", label: "Backend", blurb: "APIs and server logic", icon: Server, span: "" },
   { key: "database", label: "Database", blurb: "Relational & document stores", icon: Database, span: "" },
   { key: "programming", label: "Programming", blurb: "Languages & fundamentals", icon: Braces, span: "" },
@@ -36,7 +36,7 @@ export function Skills({ skills }: { skills: Skill[] }) {
           description="Technologies I use across the frontend, backend and data layers — grouped by where they sit in the stack."
         />
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {groups.map((group, gi) => {
             const Icon = group.icon;
             const wide = group.span && groups.length > 2;
@@ -60,7 +60,7 @@ export function Skills({ skills }: { skills: Skill[] }) {
                     <Icon size={18} aria-hidden="true" />
                   </span>
                 </header>
-                <ul className={cn("grid gap-2.5", wide ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-2")}>
+                <ul className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2.5">
                   {group.items.map((skill) => (
                     <li
                       key={skill.id}
@@ -70,7 +70,7 @@ export function Skills({ skills }: { skills: Skill[] }) {
                       <span className="tool-icon inline-flex shrink-0">
                         <TechGlyph name={skill.name} icon={skill.icon} size={20} colored className="text-white/85" />
                       </span>
-                      <span className="min-w-0 text-sm leading-tight font-medium break-words text-fg">{skill.name}</span>
+                      <span className="min-w-0 text-sm leading-tight font-medium [overflow-wrap:normal] text-fg">{skill.name}</span>
                     </li>
                   ))}
                 </ul>

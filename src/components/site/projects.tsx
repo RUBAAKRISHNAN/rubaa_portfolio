@@ -185,7 +185,7 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
             {project.category}
             {project.period && <span className="text-fg-subtle"> · {project.period}</span>}
           </p>
-          <h3 className="font-display text-2xl font-semibold tracking-tight text-white">
+          <h3 className="font-display text-[clamp(1.25rem,5.6vw,1.5rem)] font-semibold tracking-tight [overflow-wrap:anywhere] text-white">
             <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
               {project.title}
             </Link>

@@ -41,7 +41,7 @@ export function Contact({ profile, settings, socialLinks }: { profile: Profile; 
         />
 
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="space-y-3 lg:col-span-5" data-reveal>
+          <div className="min-w-0 space-y-3 lg:col-span-5" data-reveal>
             {channels.map((c) => {
               const inner = (
                 <>
@@ -50,7 +50,7 @@ export function Contact({ profile, settings, socialLinks }: { profile: Profile; 
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-mono text-[0.7rem] tracking-[0.18em] text-fg-subtle uppercase">{c.label}</span>
-                    <span className="block truncate text-[0.95rem] font-medium text-white">{c.value}</span>
+                    <span className="block text-[0.95rem] font-medium [overflow-wrap:anywhere] text-white">{c.value}</span>
                   </span>
                   {c.href && (
                     <ArrowUpRight size={17} className="shrink-0 text-fg-subtle transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" aria-hidden="true" />
@@ -87,7 +87,7 @@ export function Contact({ profile, settings, socialLinks }: { profile: Profile; 
             )}
           </div>
 
-          <div className="panel ring-gradient relative overflow-hidden p-6 sm:p-8 lg:col-span-7" data-reveal style={{ "--reveal-delay": "0.1s" } as React.CSSProperties}>
+          <div className="panel ring-gradient relative min-w-0 overflow-hidden p-6 sm:p-8 lg:col-span-7" data-reveal style={{ "--reveal-delay": "0.1s" } as React.CSSProperties}>
             <div
               className="pointer-events-none absolute -top-32 -right-32 h-72 w-72 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--accent)_22%,transparent),transparent_70%)]"
               aria-hidden="true"
