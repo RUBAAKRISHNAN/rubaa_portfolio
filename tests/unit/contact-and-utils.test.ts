@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { clientIp, hashIp, looksLikeSpam, memoryRateLimit } from "@/lib/contact";
 import { getNavItems } from "@/lib/nav";
+import { BUNDLED_RESUME } from "@/lib/resume";
 import { seedContent } from "@/lib/seed-content";
 import { resolveTechIcon } from "@/lib/tech-icons";
 import { formatBytes, hashString, initials, periodLabel, seededRandom } from "@/lib/utils";
@@ -69,6 +70,13 @@ describe("navigation", () => {
   });
 });
 
+describe("bundled resume", () => {
+  it("points at a PDF that exists", () => {
+    const file = path.resolve(import.meta.dirname, "../../public", `.${BUNDLED_RESUME.path}`);
+    expect(readFileSync(file).subarray(0, 5).toString()).toBe("%PDF-");
+  });
+});
+
 describe("seed parity", () => {
   it("bundled fallback content matches supabase/seed.sql", () => {
     const sql = readFileSync(path.resolve(import.meta.dirname, "../../supabase/seed.sql"), "utf8");
@@ -82,6 +90,11 @@ describe("seed parity", () => {
     // Every link and image here was checked against the public GitHub profile:
     // screenshots come from the project's own repo or its live deployment.
     const verified: Record<string, { github_url: string; live_url: string; images: string[] }> = {
+      shieldlint: {
+        github_url: "https://github.com/RUBAAKRISHNAN/shieldlint",
+        live_url: "https://getshieldlint.vercel.app",
+        images: ["/projects/shieldlint/web-scan.png", "/projects/shieldlint/vscode-hover.png", "/projects/shieldlint/vscode-quick-fix.png"],
+      },
       "websec-kit": {
         github_url: "https://github.com/RUBAAKRISHNAN/websec-kit",
         live_url: "https://www.npmjs.com/package/websec-kit",

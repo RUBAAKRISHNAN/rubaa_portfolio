@@ -64,6 +64,13 @@ values (
 -- links and screenshots were checked against the public GitHub profile.
 -- Images under /projects/... are bundled with the site (public/projects).
 insert into public.projects (slug, title, summary, description, category, tech_stack, features, thumbnail_path, github_url, live_url, status, is_featured, sort_order) values
+  ('shieldlint', 'ShieldLint',
+   'A security linter for Express.js: a VS Code extension that underlines risky code as you type, and a website that grades a file from A to F.',
+   'Both the extension and the website use the same scanner. It parses code with Babel, works out the routes, middleware order and which variables hold request data (taint tracking), then runs 15 rules over it. The extension works offline and never uploads your code; the website scans through an Express API that is protected by websec-kit. It reads one file at a time, so no findings doesn''t mean the code is safe.',
+   'Developer Tool', array['TypeScript', 'Babel', 'VS Code API', 'React', 'Vite', 'Express', 'Zod', 'Prisma', 'PostgreSQL', 'Vitest'],
+   array['15 rules, including SQL and NoSQL injection, hard-coded secrets, insecure CORS and login routes without a rate limit', 'Squiggles while you type, with a hover that explains what is wrong and why it is dangerous', 'One-click Quick Fixes, plus Fix All for the fixes that are safe to apply together', 'Website: paste or upload a file, get a grade, apply fixes and share the report with a link', 'Published on the VS Code Marketplace', 'GitHub Actions runs the tests on every push, including extension tests in a real VS Code'],
+   '/projects/shieldlint/web-scan.png', 'https://github.com/RUBAAKRISHNAN/shieldlint', 'https://getshieldlint.vercel.app',
+   'published', true, 5),
   ('websec-kit', 'WebSec Kit',
    'Strong-default security middleware for Express: one call adds security headers, CORS, rate limiting, CSRF and input checks, in the right order.',
    'An open-source npm package that combines well-known security packages (helmet, cors, express-rate-limit, csrf-csrf, argon2, jose, zod, pino) behind a single websec() call with safe defaults. It fails closed: in production it refuses to start without strong secrets. Published as four packages from one monorepo; still in early 0.x development, so the API may change before 1.0.',
@@ -102,6 +109,15 @@ from public.projects, (values
   ('/projects/ram-guardian/settings.png', 'RAM Guardian settings page', 30)
 ) as v(storage_path, alt, sort_order)
 where slug = 'ram-guardian'
+  and not exists (select 1 from public.project_images pi where pi.project_id = projects.id);
+
+insert into public.project_images (project_id, storage_path, alt, sort_order)
+select id, v.storage_path, v.alt, v.sort_order
+from public.projects, (values
+  ('/projects/shieldlint/vscode-hover.png', 'ShieldLint in VS Code explaining an SQL injection on hover', 10),
+  ('/projects/shieldlint/vscode-quick-fix.png', 'ShieldLint Quick Fix menu in VS Code adding missing cookie flags', 20)
+) as v(storage_path, alt, sort_order)
+where slug = 'shieldlint'
   and not exists (select 1 from public.project_images pi where pi.project_id = projects.id);
 
 -- GitHub / LinkedIn live on the profile row; social_links holds any additional

@@ -112,6 +112,39 @@ export const seedContent: PortfolioContent = {
   projects: [
     // Details below come from each project's own public README / npm entry.
     project({
+      slug: "shieldlint",
+      title: "ShieldLint",
+      summary:
+        "A security linter for Express.js: a VS Code extension that underlines risky code as you type, and a website that grades a file from A to F.",
+      description:
+        "Both the extension and the website use the same scanner. It parses code with Babel, works out the routes, middleware order and which variables hold request data (taint tracking), then runs 15 rules over it. The extension works offline and never uploads your code; the website scans through an Express API that is protected by websec-kit. It reads one file at a time, so no findings doesn't mean the code is safe.",
+      category: "Developer Tool",
+      tech_stack: ["TypeScript", "Babel", "VS Code API", "React", "Vite", "Express", "Zod", "Prisma", "PostgreSQL", "Vitest"],
+      features: [
+        "15 rules, including SQL and NoSQL injection, hard-coded secrets, insecure CORS and login routes without a rate limit",
+        "Squiggles while you type, with a hover that explains what is wrong and why it is dangerous",
+        "One-click Quick Fixes, plus Fix All for the fixes that are safe to apply together",
+        "Website: paste or upload a file, get a grade, apply fixes and share the report with a link",
+        "Published on the VS Code Marketplace",
+        "GitHub Actions runs the tests on every push, including extension tests in a real VS Code",
+      ],
+      thumbnail_path: "/projects/shieldlint/web-scan.png",
+      images: [
+        { file: "vscode-hover.png", alt: "ShieldLint in VS Code explaining an SQL injection on hover" },
+        { file: "vscode-quick-fix.png", alt: "ShieldLint Quick Fix menu in VS Code adding missing cookie flags" },
+      ].map((img, i) => ({
+        id: `seed-shieldlint-${i}`,
+        project_id: "seed-shieldlint",
+        storage_path: `/projects/shieldlint/${img.file}`,
+        alt: img.alt,
+        sort_order: (i + 1) * 10,
+      })),
+      github_url: "https://github.com/RUBAAKRISHNAN/shieldlint",
+      live_url: "https://getshieldlint.vercel.app",
+      is_featured: true,
+      sort_order: 5,
+    }),
+    project({
       slug: "websec-kit",
       title: "WebSec Kit",
       summary:

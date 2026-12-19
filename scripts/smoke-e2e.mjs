@@ -137,8 +137,8 @@ try {
     // Projects journey: steps in order, nodes light up and the line fills on scroll
     const titles = await page.locator("#projects li[data-step] h3").allInnerTexts();
     check(
-      titles.length === 4 && /WebSec Kit/.test(titles[0]) && /EduTrack/.test(titles[1]) && /RAM Guardian/.test(titles[2]) && /Brain MRI/.test(titles[3]),
-      `projects journey lists the 4 projects in order (${titles.map((t) => t.split(" ")[0]).join(" → ")})`,
+      titles.length === 5 && /ShieldLint/.test(titles[0]) && /WebSec Kit/.test(titles[1]) && /EduTrack/.test(titles[2]) && /RAM Guardian/.test(titles[3]) && /Brain MRI/.test(titles[4]),
+      `projects journey lists the 5 projects in order (${titles.map((t) => t.split(" ")[0]).join(" → ")})`,
     );
     const fillBefore = await page.evaluate(() => document.querySelector("#projects ol")?.previousElementSibling?.firstElementChild?.getBoundingClientRect().height ?? -1);
     const activeIndexes = () =>
@@ -151,16 +151,16 @@ try {
     };
     const first = await atStep(0);
     const second = await atStep(1);
-    const last = await atStep(3);
+    const last = await atStep(4);
     const fillAfter = await page.evaluate(() => document.querySelector("#projects ol")?.previousElementSibling?.firstElementChild?.getBoundingClientRect().height ?? -1);
     check(
-      String(first) === "0" && String(second) === "1" && String(last) === "3",
-      `only the current journey step glows (step1 → [${first}], step2 → [${second}], step4 → [${last}])`,
+      String(first) === "0" && String(second) === "1" && String(last) === "4",
+      `only the current journey step glows (step1 → [${first}], step2 → [${second}], step5 → [${last}])`,
     );
     check(fillAfter > fillBefore, `journey line fills on scroll (${Math.round(fillBefore)} → ${Math.round(fillAfter)}px)`);
     const links = await page.locator("#projects a[target=_blank]").evaluateAll((as) => as.map((a) => a.href));
     check(
-      links.includes("https://github.com/RUBAAKRISHNAN/websec-kit") && links.includes("https://www.npmjs.com/package/websec-kit") && links.includes("https://github.com/RUBAAKRISHNAN/ram-guardian"),
+      links.includes("https://github.com/RUBAAKRISHNAN/shieldlint") && links.includes("https://getshieldlint.vercel.app/") && links.includes("https://github.com/RUBAAKRISHNAN/websec-kit") && links.includes("https://www.npmjs.com/package/websec-kit") && links.includes("https://github.com/RUBAAKRISHNAN/ram-guardian"),
       `project cards link to verified repos / sites (${links.length} links)`,
     );
 
@@ -241,7 +241,7 @@ try {
   const robots = await (await get("/robots.txt")).text();
   check(robots.includes("Disallow: /admin") && robots.includes("Sitemap:"), "robots.txt disallows /admin and links sitemap");
   const sitemap = await (await get("/sitemap.xml")).text();
-  check((sitemap.match(/<loc>/g) ?? []).length === 5, "sitemap lists home + 4 projects");
+  check((sitemap.match(/<loc>/g) ?? []).length === 6, "sitemap lists home + 5 projects");
   check((await get("/opengraph-image")).headers.get("content-type")?.includes("image/png"), "Open Graph image renders");
   const resume = await get("/api/resume");
   const resumeLoc = resume.headers.get("location") ?? "";
